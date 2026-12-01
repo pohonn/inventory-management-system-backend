@@ -1,7 +1,6 @@
 package com.inventory.management.system.inventory_management_system.customer.domain;
 
 import java.util.List;
-import java.util.UUID;
 import java.util.regex.Pattern;
 
 import com.inventory.management.system.inventory_management_system.shared.domain.model.Address;
@@ -17,9 +16,9 @@ public class Customer {
 
     private static final Pattern CONTACT_PATTERN = Pattern.compile("^[a-zA-Z0-9@.+\\-\\s]+$");
 
-    public Customer(String id, String name, String contact, Address address, List<Transfer> transfers) {
+    public Customer(String id, String name, String contact, Address address) {
 
-        this.id = UUID.randomUUID().toString().substring(0, 8);
+        this.setId(id);
         this.setName(name);
         this.setContact(contact);
         this.setAddress(address);
@@ -53,7 +52,7 @@ public class Customer {
     }
 
     public void setContact(String contact) {
-        if (contact.trim().isBlank() || contact == null || CONTACT_PATTERN.matcher(contact).matches()) {
+        if (contact.trim().isBlank() || contact == null || !CONTACT_PATTERN.matcher(contact).matches()) {
             throw new IllegalArgumentException(
                     "contact attribute from Employee are invalid. contact can't be null or blank. Format must be valid such email or phone number  ");
         }
