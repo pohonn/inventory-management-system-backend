@@ -5,6 +5,7 @@ import java.util.List;
 import com.inventory.management.system.inventory_management_system.employee.domain.Employee;
 import com.inventory.management.system.inventory_management_system.inventory.domain.Inventory;
 import com.inventory.management.system.inventory_management_system.shared.domain.model.Address;
+import com.inventory.management.system.inventory_management_system.transfer.domain.Transfer;
 
 public class Warehouse {
 
@@ -14,12 +15,28 @@ public class Warehouse {
     private Address address;
     private List<Inventory> inventories;
     private List<Employee> employees;
+    private List<Transfer> transfers;
 
-    public Warehouse(String id, String name, String contact, Address address) {
+    public Warehouse(String id, String name, String contact, Address address, List<Inventory> inventories,
+            List<Employee> employees, List<Transfer> transfers) {
         this.setId(id);
         this.setName(name);
         this.setContact(contact);
         this.setAddress(address);
+        this.setInventories(inventories);
+        this.setEmployees(employees);
+        this.setTransfers(transfers);
+    }
+
+    public List<Transfer> getTransfers() {
+        return transfers;
+    }
+
+    public void setTransfers(List<Transfer> transfers) {
+        if (transfers == null) {
+            throw new IllegalArgumentException("transfer in warehouse cant be null");
+        }
+        this.transfers = transfers;
     }
 
     public String getId() {
