@@ -15,11 +15,11 @@ public class Employee {
     private String password;
     private Address address;
     private String contact;
-    private Warehouse warehouse;
+    private Warehouse workingAt;
     private List<Transfer> transfers;
 
     public Employee(String id, String name, EmployeeRole role, String email, String password, Address address,
-            String contact) {
+            String contact, Warehouse workingAt, List<Transfer> transfers) {
         this.setId(id);
         this.setName(name);
         this.setRole(role);
@@ -27,6 +27,8 @@ public class Employee {
         this.setPassword(password);
         this.setAddress(address);
         this.setContact(contact);
+        this.setWorkingAt(workingAt);
+        this.setTransfers(transfers);
     }
 
     public Address getAddress() {
@@ -106,15 +108,15 @@ public class Employee {
         this.password = password;
     }
 
-    public Warehouse getWarehouse() {
-        return warehouse;
+    public Warehouse getWorkingAt() {
+        return workingAt;
     }
 
-    public void setWarehouse(Warehouse warehouse) {
-        if (warehouse == null) {
+    public void setWorkingAt(Warehouse workingAt) {
+        if (workingAt == null) {
             throw new IllegalArgumentException("warehouse in employee cant be null");
         }
-        this.warehouse = warehouse;
+        this.workingAt = workingAt;
     }
 
     public List<Transfer> getTransfers() {
