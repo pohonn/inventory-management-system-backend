@@ -14,7 +14,7 @@ public interface CustomerRepository {
 
     Optional<Customer> update(Customer customer);
 
-    Page<Customer> findAll();
+    Page<Customer> findAllByName(String name);
 
     Customer findById(String id);
 }
