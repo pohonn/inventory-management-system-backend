@@ -12,7 +12,7 @@ public interface CustomerRepository {
 
     void remove(String id);
 
-    Optional<Customer> update(String id, Customer customer);
+    Optional<Customer> update(Customer customer);
 
     Page<Customer> findAll();
 
