@@ -13,17 +13,16 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
+
 import lombok.Setter;
 
 @Entity
 @Table(name = "warehouse")
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
+// @NoArgsConstructor
+// @AllArgsConstructor
 public class WarehouseJpaEntity {
 
     @Id
@@ -44,4 +43,14 @@ public class WarehouseJpaEntity {
 
     @OneToMany(mappedBy = "warehouse", fetch = FetchType.LAZY)
     private List<TransferJpaEntity> transfers;
+
+    public WarehouseJpaEntity() {
+    }
+
+    public WarehouseJpaEntity(String id, String name, String contact, AddressJpaEntity address) {
+        this.id = id;
+        this.name = name;
+        this.contact = contact;
+        this.address = address;
+    }
 }
