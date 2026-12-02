@@ -10,6 +10,8 @@ import com.inventory.management.system.inventory_management_system.customer.doma
 import com.inventory.management.system.inventory_management_system.customer.infrastucture.persistence.entity.CustomerJpaEntity;
 import com.inventory.management.system.inventory_management_system.customer.infrastucture.persistence.mapper.CustomerMapper;
 import com.inventory.management.system.inventory_management_system.customer.infrastucture.persistence.repository.CustomerJpaRepository;
+import com.inventory.management.system.inventory_management_system.shared.domain.model.Address;
+import com.inventory.management.system.inventory_management_system.shared.infrastucture.persistence.entity.AddressJpaEntity;
 
 import lombok.RequiredArgsConstructor;
 
@@ -37,9 +39,30 @@ public class CustomerRepositoryAdaptor implements CustomerRepository {
     }
 
     @Override
-    public Optional<Customer> update(String id, Customer customer) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
+    public Optional<Customer> update(Customer customer) {
+
+        CustomerJpaEntity exist = customerJpaRepository.findById(customer.getId())
+                .orElse(null);
+
+        if (exist != null) {
+
+            Address custAddress = customer.getAddress();
+            AddressJpaEntity existAddress = exist.getAddress();
+
+            exist.setName(customer.getName());
+            exist.setContact(customer.getContact());
+            existAddress.setStreet(custAddress.getStreet());
+            existAddress.setCity(custAddress.getCity());
+            existAddress.setProvince(custAddress.getProvince());
+
+            CustomerJpaEntity save = customerJpaRepository.save(exist);
+
+            return Optional.of(customerMapper.toDomain(save));
+
+        } else {
+            return Optional.empty();
+        }
+
     }
 
     @Override
