@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Page;
 
 import com.inventory.management.system.inventory_management_system.customer.domain.Customer;
 import com.inventory.management.system.inventory_management_system.customer.infrastucture.persistence.CustomerRepositoryAdaptor;
@@ -18,7 +19,7 @@ public class CustomerRepositoryTest {
     @Test
     void insertTest() {
 
-        Customer cust = customerAdaptor.insert(new Customer("A02", "taufiq",
+        Customer cust = customerAdaptor.insert(new Customer("A03", "taufiq hebat",
                 "044332211",
                 new Address("jln xyz", "johor bahru", "johor")))
                 .orElse(null);
@@ -38,13 +39,13 @@ public class CustomerRepositoryTest {
 
     @Test
     void updateTestSuccess() {
-        Customer customerUpdate = new Customer("A02", "taufiq", "topeklongoi@gmail.com",
-                new Address("jln xyz", "johor bahru", "johor"));
+        Customer customerUpdate = new Customer("A01", "Khairy", "011223344",
+                new Address("jln xyz", "Johor Bahru", "Johor"));
 
         Customer result = customerAdaptor.update(customerUpdate).orElse(null);
 
-        Assertions.assertEquals("topeklongoi@gmail.com", result.getContact());
-        Assertions.assertEquals("taufiq", result.getName());
+        Assertions.assertEquals("011223344", result.getContact());
+        Assertions.assertEquals("jln xyz", result.getAddress().getStreet());
     }
 
     @Test
@@ -57,4 +58,10 @@ public class CustomerRepositoryTest {
         Assertions.assertNull(result);
     }
 
+    @Test
+    void findByNameSuccess() {
+        Page<Customer> allByName = customerAdaptor.findAllByName("taufiq");
+
+        allByName.getContent().forEach(t -> System.out.println(t.getName()));
+    }
 }
