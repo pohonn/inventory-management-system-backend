@@ -70,8 +70,9 @@ public class CustomerRepositoryAdaptor implements CustomerRepository {
 
     @Override
     public Customer findById(String id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findById'");
+
+        CustomerJpaEntity foundCustomer = customerJpaRepository.findById(id).orElse(null);
+        return customerMapper.toDomain(foundCustomer);
     }
 
 }
