@@ -78,4 +78,14 @@ public class CustomerRepositoryTest {
 
         Assertions.assertNull(byId);
     }
+
+    @Test
+    void removeTestSuccess() {
+        customerAdaptor.remove("A03");
+    }
+
+    @Test
+    void removeTestFail() {
+        Assertions.assertThrows(RuntimeException.class, () -> customerAdaptor.remove("A03"));
+    }
 }
