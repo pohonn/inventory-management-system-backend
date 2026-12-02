@@ -35,8 +35,12 @@ public class CustomerRepositoryAdaptor implements CustomerRepository {
 
     @Override
     public void remove(String id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'remove'");
+
+        CustomerJpaEntity customerId = customerJpaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("cant remove " + id + " because thats id not found"));
+
+        customerJpaRepository.delete(customerId);
+
     }
 
     @Override
@@ -55,7 +59,6 @@ public class CustomerRepositoryAdaptor implements CustomerRepository {
         } else {
             return Optional.empty();
         }
-
     }
 
     @Override
