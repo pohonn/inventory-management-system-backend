@@ -1,6 +1,7 @@
 package com.inventory.management.system.inventory_management_system.warehouse.domain;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 import com.inventory.management.system.inventory_management_system.employee.domain.Employee;
 import com.inventory.management.system.inventory_management_system.inventory.domain.Inventory;
@@ -17,15 +18,13 @@ public class Warehouse {
     private List<Employee> employees;
     private List<Transfer> transfers;
 
-    public Warehouse(String id, String name, String contact, Address address, List<Inventory> inventories,
-            List<Employee> employees, List<Transfer> transfers) {
+    private static final Pattern CONTACT_PATTERN = Pattern.compile("^[a-zA-Z0-9@.+\\-\\s]+$");
+
+    public Warehouse(String id, String name, String contact, Address address) {
         this.setId(id);
         this.setName(name);
         this.setContact(contact);
         this.setAddress(address);
-        this.setInventories(inventories);
-        this.setEmployees(employees);
-        this.setTransfers(transfers);
     }
 
     public List<Transfer> getTransfers() {
@@ -66,8 +65,9 @@ public class Warehouse {
     }
 
     public void setContact(String contact) {
-        if (contact == null || contact.trim().isBlank()) {
-            throw new IllegalArgumentException("contact attribute in warehouse cant be null or blank");
+        if (contact == null || contact.trim().isBlank() || !CONTACT_PATTERN.matcher(contact).matches()) {
+            throw new IllegalArgumentException(
+                    "contact attribute in warehouse cant be null, blank or incorrect format ");
         }
         this.contact = contact;
     }
