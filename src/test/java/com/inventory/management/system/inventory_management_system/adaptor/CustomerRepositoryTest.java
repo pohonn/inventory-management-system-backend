@@ -64,4 +64,18 @@ public class CustomerRepositoryTest {
 
         allByName.getContent().forEach(t -> System.out.println(t.getName()));
     }
+
+    @Test
+    void findByIdTestSuccess() {
+        Customer byId = customerAdaptor.findById("A01");
+
+        Assertions.assertNotNull(byId);
+    }
+
+    @Test
+    void findByIdTestNotFound() {
+        Customer byId = customerAdaptor.findById("AAA");
+
+        Assertions.assertNull(byId);
+    }
 }
