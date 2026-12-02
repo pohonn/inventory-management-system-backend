@@ -24,6 +24,8 @@ public class CustomerRepositoryAdaptor implements CustomerRepository {
     private static final Integer PAGE_NUMBER = 0;
     private static final Integer PAGE_SIZE = 10;
 
+    // TODO : delete Optional<> because insert never been null
+
     @Override
     public Optional<Customer> insert(Customer customer) {
 
