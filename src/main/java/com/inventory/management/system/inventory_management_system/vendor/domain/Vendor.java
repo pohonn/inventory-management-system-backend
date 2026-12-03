@@ -1,7 +1,6 @@
 package com.inventory.management.system.inventory_management_system.vendor.domain;
 
 import java.util.List;
-import java.util.UUID;
 import java.util.regex.Pattern;
 
 import com.inventory.management.system.inventory_management_system.shared.domain.model.Address;
@@ -17,17 +16,23 @@ public class Vendor {
 
     private static final Pattern CONTACT_PATTERN = Pattern.compile("^[a-zA-Z0-9@.+\\-\\s]+$");
 
-    public Vendor(String name, String contact, Address address, Transfer transfer) {
+    public Vendor(String id, String name, String contact, Address address) {
 
-        this.id = UUID.randomUUID().toString().substring(0, 8);
+        this.setId(id);
         this.setName(name);
         this.setContact(contact);
         this.setAddress(address);
-        this.setTransfers(transfers);
     }
 
     public String getId() {
         return id;
+    }
+
+    public void setId(String id) {
+        if (id.trim().isBlank() || id == null) {
+            throw new IllegalArgumentException("id attribute from vendor cant be null or blank");
+        }
+        this.id = id;
     }
 
     public String getName() {
@@ -46,7 +51,7 @@ public class Vendor {
     }
 
     public void setContact(String contact) {
-        if (contact.trim().isBlank() || contact == null || CONTACT_PATTERN.matcher(contact).matches()) {
+        if (contact.trim().isBlank() || contact == null || !CONTACT_PATTERN.matcher(contact).matches()) {
             throw new IllegalArgumentException(
                     "contact attribute from vendor are invalid. contact can't be null or blank. Format must be valid such email or phone number  ");
         }
