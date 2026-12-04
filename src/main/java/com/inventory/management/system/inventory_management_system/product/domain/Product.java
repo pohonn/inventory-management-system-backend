@@ -18,15 +18,13 @@ public class Product {
     private List<Inventory> inventories;
 
     public Product(String code, String name, LocalDate expiredDate, double sellingPrice, double purchasePrice,
-            Category category, List<TransferDetail> transferDetails, List<Inventory> inventories) {
-        this.setCode(code);
+            Category category) {
         this.setName(name);
         this.setExpiredDate(expiredDate);
         this.setSellingPrice(sellingPrice);
         this.setPurchasePrice(purchasePrice);
         this.setCategory(category);
-        this.setInventories(inventories);
-        this.setTransferDetails(transferDetails);
+        this.setCode(code);
     }
 
     public String getCode() {
@@ -39,17 +37,7 @@ public class Product {
             throw new IllegalArgumentException("code in product cant be null or blank");
         }
 
-        switch (this.category) {
-            case GRAINS -> this.code = "GRNS-" + code;
-            case CANNED -> this.code = "CND-" + code;
-            case LIQUID -> this.code = "LQD-" + code;
-            case SYRUPS -> this.code = "SYPS-" + code;
-            case OILS -> this.code = "OLS-" + code;
-            case SWASONINGS -> this.code = "SWNGS-" + code;
-
-            default -> throw new IllegalArgumentException("cant generate code product");
-        }
-        ;
+        this.code = code;
     }
 
     public String getName() {
@@ -70,9 +58,10 @@ public class Product {
 
     public void setExpiredDate(LocalDate expiredDate) {
 
-        if (expiredDate == null || !expiredDate.isBefore(LocalDate.now())) {
+        if (expiredDate == null || expiredDate.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("expired date must not be blank, or product already expired");
         }
+
         this.expiredDate = expiredDate;
     }
 
@@ -92,7 +81,7 @@ public class Product {
     }
 
     public void setPurchasePrice(double purchasePrice) {
-        if (sellingPrice <= 0) {
+        if (purchasePrice <= 0) {
             throw new IllegalArgumentException("purchase price in product must not less or equal to 0");
         }
         this.purchasePrice = purchasePrice;

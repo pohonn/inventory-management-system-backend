@@ -15,17 +15,13 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Table(name = "product")
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
 public class ProductJpaEntity {
 
     @Id
@@ -50,5 +46,18 @@ public class ProductJpaEntity {
 
     @OneToMany(mappedBy = "product", fetch = FetchType.LAZY)
     private List<InventoryJpaEntity> inventories;
+
+    public ProductJpaEntity(String code, String name, LocalDate expiredDate, double sellingPrice, double purchasePrice,
+            Category category) {
+        this.code = code;
+        this.name = name;
+        this.expiredDate = expiredDate;
+        this.sellingPrice = sellingPrice;
+        this.purchasePrice = purchasePrice;
+        this.category = category;
+    }
+
+    public ProductJpaEntity() {
+    }
 
 }
