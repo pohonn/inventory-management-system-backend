@@ -16,17 +16,13 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Table(name = "employee")
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
 public class EmployeeJpaEntity {
 
     @Id
@@ -51,4 +47,19 @@ public class EmployeeJpaEntity {
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "employee")
     private List<TransferJpaEntity> transfers;
+
+    public EmployeeJpaEntity(String id, String name, EmployeeRole role, String email, String password,
+            AddressJpaEntity address, String contact, WarehouseJpaEntity workingAt) {
+        this.id = id;
+        this.name = name;
+        this.role = role;
+        this.email = email;
+        this.password = password;
+        this.address = address;
+        this.contact = contact;
+        this.workingAt = workingAt;
+    }
+
+    public EmployeeJpaEntity() {
+    }
 }

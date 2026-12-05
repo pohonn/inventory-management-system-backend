@@ -1,6 +1,7 @@
 package com.inventory.management.system.inventory_management_system.employee.domain;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 import com.inventory.management.system.inventory_management_system.shared.domain.model.Address;
 import com.inventory.management.system.inventory_management_system.transfer.domain.Transfer;
@@ -18,8 +19,10 @@ public class Employee {
     private Warehouse workingAt;
     private List<Transfer> transfers;
 
+    private static final Pattern CONTACT_PATTERN = Pattern.compile("^[a-zA-Z0-9@.+\\-\\s]+$");
+
     public Employee(String id, String name, EmployeeRole role, String email, String password, Address address,
-            String contact, Warehouse workingAt, List<Transfer> transfers) {
+            String contact, Warehouse workingAt) {
         this.setId(id);
         this.setName(name);
         this.setRole(role);
@@ -28,7 +31,6 @@ public class Employee {
         this.setAddress(address);
         this.setContact(contact);
         this.setWorkingAt(workingAt);
-        this.setTransfers(transfers);
     }
 
     public Address getAddress() {
@@ -47,7 +49,7 @@ public class Employee {
     }
 
     public void setContact(String contact) {
-        if (contact == null || contact.trim().isBlank()) {
+        if (contact == null || contact.trim().isBlank() || !CONTACT_PATTERN.matcher(contact).matches()) {
             throw new IllegalArgumentException("contact in employee cant be null or blank");
         }
         this.contact = contact;
@@ -69,8 +71,8 @@ public class Employee {
     }
 
     public void setName(String name) {
-        if (id == null || id.trim().isBlank()) {
-            throw new IllegalArgumentException("email in employee must not be null or blank");
+        if (name == null || name.trim().isBlank()) {
+            throw new IllegalArgumentException("name in employee must not be null or blank");
         }
         this.name = name;
     }
